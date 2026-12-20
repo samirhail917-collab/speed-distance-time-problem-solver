@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed, Distance and Time Problem Solver</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#172033}main{max-width:760px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}.formula{background:#eaf1ff;padding:14px;border-radius:10px;font-weight:700}label{display:block;margin:14px 0 5px;font-weight:650}input{width:100%;padding:11px;border:1px solid #aab;border-radius:8px;box-sizing:border-box}button{margin:18px 8px 0 0;padding:11px 18px;border:0;border-radius:9px;background:#175ddc;color:#fff;font-weight:700;cursor:pointer}#out,#practice{background:#f0f7ef;padding:14px;border-radius:10px;margin-top:18px;white-space:pre-line}footer{margin-top:26px;color:#526;font-size:.92rem}</style></head>
+<body><main><h1>Speed, Distance and Time Problem Solver</h1>
+<p>A study tool for solving motion problems. Enter any two values, leave the unknown blank, and read the worked steps.</p>
+<p class="formula">distance = speed × time • speed = distance ÷ time • time = distance ÷ speed</p>
+<label>Distance (km or m)<input id="d" type="number" step="any" placeholder="Leave blank if unknown"></label>
+<label>Speed (km/h or m/s)<input id="s" type="number" step="any" placeholder="Leave blank if unknown"></label>
+<label>Time (hours or seconds)<input id="t" type="number" step="any" placeholder="Leave blank if unknown"></label>
+<button onclick="solve()">Solve with steps</button><button onclick="question()">New practice question</button>
+<div id="out">Example: distance 120, time 2 gives speed 60.</div>
+<div id="practice">Press New practice question, work it out, then use the solver to check.</div>
+<footer>Open source under the MIT Licence. Built with plain HTML, CSS and JavaScript, with no external libraries. Spotted an error or have an idea? <a href="https://github.com/samirhail917-collab/speed-distance-time-problem-solver/issues">Open a GitHub Issue</a>.</footer></main>
+<script>
+const v=id=>{const x=document.getElementById(id).value;return x===""?null:Number(x)};
+const fmt=x=>Math.round(x*1000000)/1000000;
+function solve(){let d=v('d'),s=v('s'),t=v('t');const out=document.getElementById('out');
+if([d,s,t].filter(x=>x!==null).length!==2){out.textContent='Enter exactly two values and leave the unknown blank.';return;}
+if([d,s,t].some(x=>x!==null&&(!isFinite(x)||x<0))){out.textContent='Please use non-negative numbers.';return;}
+if(d===null){out.textContent='Step 1: distance = speed x time\nStep 2: distance = '+s+' x '+t+'\nAnswer: distance = '+fmt(s*t);}
+else if(s===null){if(t===0){out.textContent='Time cannot be zero when finding speed.';return;}out.textContent='Step 1: speed = distance / time\nStep 2: speed = '+d+' / '+t+'\nAnswer: speed = '+fmt(d/t);}
+else{if(s===0){out.textContent='Speed cannot be zero when finding time.';return;}out.textContent='Step 1: time = distance / speed\nStep 2: time = '+d+' / '+s+'\nAnswer: time = '+fmt(d/s);}}
+function question(){const s=5+Math.floor(Math.random()*56),t=2+Math.floor(Math.random()*9);document.getElementById('practice').textContent='Practice: A cyclist travels at '+s+' km/h for '+t+' hours. How far do they travel? Hint: distance = speed x time. Check with the solver above.';}
+</script></body></html>
